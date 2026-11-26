@@ -247,3 +247,185 @@ export const interests = [
   "Gastronomy & Food Exploration",
   "Continuous Knowledge Acquisition & Personal Growth"
 ];
+
+export const activeResearchAndBuilds = [
+  {
+    id: 'ai-desktop-env',
+    code: 'RS-01',
+    track: 'research',
+    category: 'Systems & Agentic OS',
+    period: 'Sep 2026 – Present',
+    statusLabel: 'UAIS Project Lead',
+    title: 'AI-Native Desktop Environment',
+    thesis: 'Unifying natural language intent, native OS window state, and vision gestures behind one deterministic action bus.',
+    summary:
+      'Leading a 6-month, 6-workstream engineering project building a Windows-first AI-native desktop shell where users orchestrate applications through language, multimodal input, and state-aware automation.',
+    hypothesis:
+      'Treating the desktop as structured state rather than screen pixels allows both local and hosted LLMs to execute OS actions reliably with predictable latency.',
+    focus:
+      'Evaluating structured tool-calling accuracy, Rust/Tauri native Windows API synchronization, and hybrid inference routing between Ollama and hosted models.',
+    openQuestions: [
+      'How do we maintain sub-200ms focus and window-state sync across multi-monitor Windows workspaces?',
+      'Which action schemas keep local Ollama tool-calling accuracy competitive with hosted frontier models?',
+      'How can CV gestures (MediaPipe), keyboard shortcuts, and NL intents share one conflict-free dispatch queue?',
+    ],
+    metrics: [
+      { label: 'Workstreams', value: '6 teams' },
+      { label: 'OS Bridge', value: 'Rust + WinAPI' },
+      { label: 'Inference', value: 'Ollama / Cloud' },
+    ],
+    connections: ['agent-retrieval-research', 'open-photos'],
+    stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'FastAPI', 'MediaPipe', 'Ollama'],
+    relatedProjectId: 1,
+    relatedProjectLabel: 'Inspect multi-agent runtime: Jarvis',
+  },
+  {
+    id: 'agent-retrieval-research',
+    code: 'RS-02',
+    track: 'research',
+    category: 'Applied AI Research',
+    period: 'Jun 2026 – Present',
+    statusLabel: 'CRA Trainee · Active',
+    title: 'Autonomous Agents & Large-Scale Retrieval',
+    thesis: 'Designing grounded, multi-tier memory and retrieval architectures that scale without context drift or fabrication.',
+    summary:
+      'Investigating autonomous agent task-graph planning alongside optimizations for large-scale semantic retrieval across academic literature, personal knowledge bases, and enterprise corpora.',
+    hypothesis:
+      'Separating working, episodic, and structured semantic memory—paired with domain-tuned embeddings like SciBERT—sharply reduces hallucination rates in long-horizon tasks.',
+    focus:
+      'Benchmarking chunk overlap strategies, SciBERT vector recall, and experimental verification protocols developed during the Computing Research Association fellowship.',
+    openQuestions: [
+      'Where do dense embeddings (SciBERT / FAISS) break down on technical notation, tables, and slide layouts?',
+      'What automated verification constraints guarantee zero metric fabrication during RAG synthesis?',
+      'How should episodic session memory decay or consolidate as vector stores grow past tens of thousands of chunks?',
+    ],
+    metrics: [
+      { label: 'Fellowship', value: 'CRA 2026' },
+      { label: 'Embeddings', value: 'SciBERT / FAISS' },
+      { label: 'Memory Model', value: '4-Tier Store' },
+    ],
+    connections: ['ai-desktop-env', 'career-copilot'],
+    stack: ['Python', 'SciBERT', 'ChromaDB', 'FAISS', 'asyncio'],
+    relatedProjectId: 3,
+    relatedProjectLabel: 'Inspect local RAG engine: TaskArena v2',
+  },
+  {
+    id: 'ibm-z-systems',
+    code: 'RS-03',
+    track: 'research',
+    category: 'Enterprise Systems',
+    period: 'Nov 2026 – Present',
+    statusLabel: 'Founder & Ambassador',
+    title: 'IBM Z & Enterprise Mainframe Systems',
+    thesis: 'Bridging modern developer ecosystems with high-throughput enterprise computing and LinuxONE infrastructure.',
+    summary:
+      'Founding and leading the IBM Z UAlberta Chapter while serving as a global IBM Z Ambassador—exploring mainframe architecture, enterprise reliability, and modern developer tooling on campus.',
+    hypothesis:
+      'Hands-on modern tooling (GitHub, LinuxONE, structured learning labs) lowers the barrier for computer science students to engineer on enterprise-scale systems.',
+    focus:
+      'Designing campus technical workshops, study pathways through IBM Z Xplore, and cross-disciplinary student projects anchored in enterprise computing.',
+    openQuestions: [
+      'How do LinuxONE workloads complement cloud-native and AI inference pipelines in hybrid architectures?',
+      'What hands-on workshop curriculum best takes students from Linux basics to mainframe systems proficiency?',
+      'How can student chapters build sustained open-source engineering culture around enterprise infrastructure?',
+    ],
+    metrics: [
+      { label: 'Chapter Role', value: 'Founder / Pres.' },
+      { label: 'Program', value: 'IBM Z Global' },
+      { label: 'Platform', value: 'IBM Z / LinuxONE' },
+    ],
+    connections: ['ai-desktop-env', 'targets'],
+    stack: ['IBM Z', 'LinuxONE', 'Enterprise Computing', 'IBM Z Xplore'],
+    relatedSectionId: 'resume',
+    relatedSectionLabel: 'View leadership timeline in Resume',
+  },
+  {
+    id: 'open-photos',
+    code: 'BD-04',
+    track: 'build',
+    category: 'Computer Vision Systems',
+    period: 'In Progress',
+    statusLabel: '85% complete',
+    progress: 85,
+    projectId: 10,
+    title: 'Open Photos',
+    thesis: 'Cloud-grade photo discovery, EXIF mapping, and neural face clustering executed 100% locally in Rust and ONNX.',
+    summary:
+      'Privacy-focused desktop photo manager delivering timeline browsing, SHA-256 duplicate cleanup, geospatial map markers, and on-device InsightFace recognition without uploading a single byte.',
+    hypothesis:
+      'Offloading filesystem hashing and EXIF parsing to Rust while running InsightFace ONNX models locally matches cloud gallery responsiveness on consumer hardware.',
+    focus:
+      'Finalizing incremental face-embedding clustering and merge/rename workflows across 49 typed Tauri IPC commands.',
+    openQuestions: [
+      'What cosine-similarity threshold balances cluster recall against false merges across varying lighting?',
+      'How do we keep justified grid scrolling at 60fps across 50,000+ local RAW/HEIC/video assets?',
+    ],
+    metrics: [
+      { label: 'Completion', value: '85%' },
+      { label: 'IPC Commands', value: '49 Rust' },
+      { label: 'Vision Model', value: 'ONNX Local' },
+    ],
+    connections: ['ai-desktop-env', 'agent-retrieval-research'],
+    stack: ['Tauri v2', 'Rust', 'React 19', 'ONNX InsightFace', 'Leaflet'],
+  },
+  {
+    id: 'career-copilot',
+    code: 'BD-05',
+    track: 'build',
+    category: 'AI & Browser Automation',
+    period: 'In Progress',
+    statusLabel: '70% complete',
+    progress: 70,
+    projectId: 2,
+    title: 'Career Co-Pilot',
+    thesis: 'Quality-first application engineering with strict anti-hallucination RAG and human-in-the-loop browser control.',
+    summary:
+      'Local-first career intelligence platform optimizing interview conversion per 10 applications—combining JD-to-profile RAG tailoring, visible Playwright CDP submission, and outcome learning.',
+    hypothesis:
+      'Enforcing hard length/claim guardrails and logging every real interview callback creates a closed learning loop that outperforms high-volume auto-apply bots.',
+    focus:
+      'Tuning fragment selection explainability and adaptive ranking weights across 12 FastAPI service routers.',
+    openQuestions: [
+      'Which structural checks best catch subtle metric exaggeration during LLM bullet rewriting?',
+      'How many real outcome cycles are required before adaptive ranking weights stabilize per role family?',
+    ],
+    metrics: [
+      { label: 'Completion', value: '70%' },
+      { label: 'API Routers', value: '12 FastAPI' },
+      { label: 'Daily Cap', value: '10 / day' },
+    ],
+    connections: ['agent-retrieval-research', 'targets'],
+    stack: ['React', 'TypeScript', 'FastAPI', 'Gemini', 'Playwright', 'SQLite'],
+  },
+  {
+    id: 'targets',
+    code: 'BD-06',
+    track: 'build',
+    category: 'Scheduling & Algorithms',
+    period: 'In Progress',
+    statusLabel: '70% complete',
+    progress: 70,
+    projectId: 12,
+    title: 'Targets',
+    thesis: 'Collapsing habits, tasks, quantity goals, and projects into one algebraic recurrence model.',
+    summary:
+      'Unified mobile planner powered by a pure Python deterministic recurrence engine supporting ordinal weekdays, rolling intervals, and flexible end conditions across Expo and FastAPI.',
+    hypothesis:
+      'Representing every personal commitment under one unified Target schema eliminates fragmentation while keeping calendar edge-case math testable in isolation.',
+    focus:
+      'Polishing swappable Day/Week/Month planner layouts, reschedule deduplication, and full-year completion heatmaps.',
+    openQuestions: [
+      'How should ordinal recurrence rules ("last Sunday", "31st of month") degrade gracefully across short months?',
+      'What local-first sync cues minimize friction when toggling planner scales on mobile?',
+    ],
+    metrics: [
+      { label: 'Completion', value: '70%' },
+      { label: 'Rule Shapes', value: '6+ Verified' },
+      { label: 'View Layouts', value: '6 Swappable' },
+    ],
+    connections: ['ibm-z-systems', 'career-copilot'],
+    stack: ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'Python', 'SQLite'],
+  },
+];
+
+

@@ -8,6 +8,7 @@ const navItems = [
   { id: 'projects', label: 'Work' },
   { id: 'resume', label: 'Resume' },
   { id: 'skills', label: 'Skills' },
+  { id: 'research', label: 'Research' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -56,7 +57,7 @@ const Navigation = ({ activeSection, onNavigate, isProjectOpen = false, onBackFr
         </button>
 
         {/* Desktop nav links — hidden on mobile */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-4 lg:gap-6 md:flex">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (

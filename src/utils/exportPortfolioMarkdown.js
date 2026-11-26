@@ -1,4 +1,5 @@
 import {
+  activeResearchAndBuilds,
   bio,
   education,
   email,
@@ -12,6 +13,12 @@ import {
 import projects from '../data/projects';
 import { EVID, SECTORS_RAW, SKILLS_RAW } from '../features/skills/SkillsHUD';
 import { ROLES } from '../features/resume/NajdorfResume';
+import {
+  INITIAL_PAPERS,
+  STAGES,
+  getTexAbstract,
+  getTexTitle,
+} from '../features/research/researchData';
 
 const ABOUT_NARRATIVE = [
   'I am a Computer Science Honours student at the University of Alberta, specializing in Artificial Intelligence. Currently, I serve as Founder & President of the IBM Z UAlberta Chapter, an IBM Z Ambassador, and Vice President of Technology for the Undergraduate Artificial Intelligence Society (UAIS), overseeing technical operations and cloud infrastructure.',
@@ -105,6 +112,58 @@ export function buildPortfolioMarkdown(customReviews) {
     }
     lines.push('');
   });
+
+  // Active Research & Ongoing Builds
+  if (Array.isArray(activeResearchAndBuilds) && activeResearchAndBuilds.length > 0) {
+    lines.push('---');
+    lines.push('');
+    lines.push('## Active Research & Ongoing Builds');
+    lines.push('');
+    activeResearchAndBuilds.forEach((item, idx) => {
+      lines.push(`### ${idx + 1}. ${item.title} (${item.code || `R-${idx + 1}`})`);
+      lines.push(`- **Track:** ${item.category} · ${item.period} · ${item.statusLabel}`);
+      if (item.thesis) {
+        lines.push(`- **Thesis:** ${item.thesis}`);
+      }
+      lines.push(`- **Summary:** ${item.summary}`);
+      if (item.hypothesis) {
+        lines.push(`- **Core Hypothesis:** ${item.hypothesis}`);
+      }
+      lines.push(`- **Active Investigation:** ${item.focus}`);
+      if (Array.isArray(item.openQuestions) && item.openQuestions.length > 0) {
+        lines.push('- **Open Questions:**');
+        item.openQuestions.forEach((q) => lines.push(`  - ${q}`));
+      }
+      if (Array.isArray(item.stack) && item.stack.length > 0) {
+        lines.push(`- **Stack:** ${item.stack.join(', ')}`);
+      }
+      lines.push('');
+    });
+  }
+
+  // Research & Working Draft Manuscripts
+  if (Array.isArray(INITIAL_PAPERS) && INITIAL_PAPERS.length > 0) {
+    lines.push('---');
+    lines.push('');
+    lines.push(`## Research & Manuscripts (${INITIAL_PAPERS.length} Drafts)`);
+    lines.push('');
+    INITIAL_PAPERS.forEach((paper, idx) => {
+      const title = getTexTitle(paper.src) || paper.short;
+      const abstractText = getTexAbstract(paper.src)
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      lines.push(`### ${idx + 1}. ${title}`);
+      lines.push(`- **Stage:** ${STAGES[paper.s]} (${paper.pg} pages)`);
+      if (abstractText) {
+        lines.push(`- **Abstract:** ${abstractText}`);
+      }
+      if (paper.pdfUrl) {
+        lines.push(`- **Draft PDF:** ${paper.pdfUrl}`);
+      }
+      lines.push('');
+    });
+  }
 
   // Projects (Complete Case Studies)
   lines.push('---');

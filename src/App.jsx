@@ -17,19 +17,30 @@ import { fetchTestimonials } from './utils/googleSheet';
 import NeuralBackground from './components/ui/NeuralBackground';
 import InterestsStrip from './components/ui/InterestsStrip';
 import DataTicker from './components/ui/DataTicker';
-import ThePocket from './components/ui/ThePocket';
+import ResearchManuscript from './features/research/ResearchManuscript';
+import ResearchDetailPage from './features/research/ResearchDetailPage';
+import { INITIAL_PAPERS } from './features/research/researchData';
 import SectionDivider from './components/ui/SectionDivider';
 import StatementBand from './components/ui/StatementBand';
 import AITerminal from './components/layout/AITerminal';
 import CustomCursor from './components/ui/CustomCursor';
 
-const sectionIds = ['home', 'about', 'projects', 'resume', 'skills', 'reviews', 'contact'];
+const sectionIds = ['home', 'about', 'projects', 'resume', 'skills', 'research', 'reviews', 'contact'];
 
 const App = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [reviews, setReviews] = useState(fallbackReviews);
   const [activeProjectId, setActiveProjectId] = useState(null);
   const [viewAllProjects, setViewAllProjects] = useState(false);
+  const [activeResearchFile, setActiveResearchFile] = useState(null);
+  const [papers, setPapers] = useState(() =>
+    INITIAL_PAPERS.map((p) => ({
+      ...p,
+      s0: p.s,
+      l0: { ...p.links },
+      links: { ...p.links },
+    }))
+  );
 
   const activeProject = projectsData.find((project) => project.id === activeProjectId);
 
@@ -44,7 +55,7 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    if (activeProjectId || viewAllProjects) return undefined;
+    if (activeProjectId || viewAllProjects || activeResearchFile) return undefined;
 
     const sections = sectionIds
       .map((id) => document.getElementById(id))
@@ -66,7 +77,7 @@ const App = () => {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [activeProjectId, viewAllProjects]);
+  }, [activeProjectId, viewAllProjects, activeResearchFile]);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -77,16 +88,30 @@ const App = () => {
         if (projectsData.some((project) => project.id === projectId)) {
           setActiveProjectId(projectId);
           setViewAllProjects(false);
+          setActiveResearchFile(null);
+          return;
+        }
+      }
+      const researchMatch = hash.match(/^#research-([a-z0-9-]+)$/);
+      if (researchMatch) {
+        const researchFile = researchMatch[1];
+        if (INITIAL_PAPERS.some((paper) => paper.file === researchFile)) {
+          setActiveResearchFile(researchFile);
+          setActiveProjectId(null);
+          setViewAllProjects(false);
+          setActiveSection('research');
           return;
         }
       }
       if (hash === '#all-projects' || hash.startsWith('#all-projects?')) {
         setViewAllProjects(true);
         setActiveProjectId(null);
+        setActiveResearchFile(null);
         return;
       }
       setActiveProjectId(null);
       setViewAllProjects(false);
+      setActiveResearchFile(null);
     };
 
     syncFromHash();
@@ -95,10 +120,11 @@ const App = () => {
   }, []);
 
   const handleNavigate = useCallback((sectionId) => {
-    if (activeProjectId || viewAllProjects) {
+    if (activeProjectId || viewAllProjects || activeResearchFile) {
       window.history.pushState('', document.title, window.location.pathname + window.location.search);
       setActiveProjectId(null);
       setViewAllProjects(false);
+      setActiveResearchFile(null);
     }
 
     setActiveSection(sectionId);
@@ -112,11 +138,12 @@ const App = () => {
         }
       }
     }, 0);
-  }, [activeProjectId, viewAllProjects]);
+  }, [activeProjectId, viewAllProjects, activeResearchFile]);
 
   const handleOpenProject = useCallback((projectId) => {
     setActiveProjectId(projectId);
     setViewAllProjects(false);
+    setActiveResearchFile(null);
     setActiveSection('projects');
     window.location.hash = `project-${projectId}`;
   }, []);
@@ -124,6 +151,7 @@ const App = () => {
   const handleNavigateToAllProjects = useCallback(() => {
     setViewAllProjects(true);
     setActiveProjectId(null);
+    setActiveResearchFile(null);
     setActiveSection('projects');
     window.location.hash = 'all-projects';
   }, []);
@@ -132,6 +160,7 @@ const App = () => {
     window.history.pushState('', document.title, window.location.pathname + window.location.search);
     setActiveProjectId(null);
     setViewAllProjects(false);
+    setActiveResearchFile(null);
     setActiveSection('projects');
     window.setTimeout(() => {
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -142,10 +171,57 @@ const App = () => {
     window.history.pushState('', document.title, window.location.pathname + window.location.search);
     setViewAllProjects(false);
     setActiveProjectId(null);
+    setActiveResearchFile(null);
     setActiveSection('projects');
     window.setTimeout(() => {
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 0);
+  }, []);
+
+  const handleOpenResearch = useCallback((file) => {
+    setActiveResearchFile(file);
+    setActiveProjectId(null);
+    setViewAllProjects(false);
+    setActiveSection('research');
+    window.location.hash = `research-${file}`;
+  }, []);
+
+  const handleBackFromResearch = useCallback(() => {
+    window.history.pushState('', document.title, window.location.pathname + window.location.search);
+    setActiveResearchFile(null);
+    setActiveProjectId(null);
+    setViewAllProjects(false);
+    setActiveSection('research');
+    window.setTimeout(() => {
+      document.getElementById('research')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
+  }, []);
+
+  const handleUpdatePaperSource = useCallback((file, newSrc) => {
+    setPapers((prev) =>
+      prev.map((p) => (p.file === file ? { ...p, src: newSrc } : p))
+    );
+  }, []);
+
+  const handleToggleAcceptDemo = useCallback((file) => {
+    setPapers((prev) =>
+      prev.map((p) => {
+        if (p.file !== file) return p;
+        const wasPublished = p.s === 5;
+        return {
+          ...p,
+          s: wasPublished ? p.s0 : 5,
+          links: wasPublished
+            ? { ...p.l0 }
+            : {
+                arxiv: '#research',
+                venue: '#research',
+                pdf: '#research',
+                code: p.l0.code,
+              },
+        };
+      })
+    );
   }, []);
 
   return (
@@ -156,15 +232,30 @@ const App = () => {
       <Navigation
         activeSection={activeSection}
         onNavigate={handleNavigate}
-        isProjectOpen={!!activeProject || viewAllProjects}
-        onBackFromProject={activeProject ? handleBackToProjects : handleBackFromAllProjects}
+        isProjectOpen={!!activeProject || viewAllProjects || !!activeResearchFile}
+        onBackFromProject={
+          activeProject
+            ? handleBackToProjects
+            : activeResearchFile
+              ? handleBackFromResearch
+              : handleBackFromAllProjects
+        }
       />
 
-      <main className={`relative z-10 ${(activeProject || viewAllProjects) ? 'pt-24' : ''}`}>
+      <main className={`relative z-10 ${(activeProject || viewAllProjects || activeResearchFile) ? 'pt-24' : ''}`}>
         {activeProject ? (
           <ProjectDetailPage project={activeProject} onBack={handleBackToProjects} />
         ) : viewAllProjects ? (
           <AllProjectsPage onOpenProject={handleOpenProject} onBack={handleBackFromAllProjects} />
+        ) : activeResearchFile ? (
+          <ResearchDetailPage
+            papers={papers}
+            activeFile={activeResearchFile}
+            onSelectPaper={handleOpenResearch}
+            onUpdatePaperSource={handleUpdatePaperSource}
+            onToggleAcceptDemo={handleToggleAcceptDemo}
+            onBack={handleBackFromResearch}
+          />
         ) : (
           <>
             <section id="home">
@@ -200,7 +291,7 @@ const App = () => {
             <SkillsHUD />
 
             <SectionDivider label="05" />
-            <ThePocket />
+            <ResearchManuscript papers={papers} onOpenPaper={handleOpenResearch} />
             <SectionDivider label="06" />
 
             <section id="reviews" className="scroll-mt-24">

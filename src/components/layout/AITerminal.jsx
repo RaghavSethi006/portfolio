@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { bio, philosophy, email, experience, interests } from '../../data/profile';
+import { activeResearchAndBuilds, bio, philosophy, email, experience, interests } from '../../data/profile';
 import projectsData from '../../data/projects';
 
 const SUGGESTIONS = [
@@ -55,6 +55,7 @@ IDENTITY: Raghav Sethi. AI/ML Engineer, Founder & President of the IBM Z UAlbert
 MISSION: Continuous growth and knowledge acquisition.
 EMAIL: ${email}
 EXPERIENCE: ${experience.map(e => `${e.title} at ${e.company}`).join(', ')}
+ACTIVE RESEARCH & BUILDS: ${activeResearchAndBuilds.map(a => `${a.title} (${a.statusLabel})`).join(', ')}
 PROJECTS: ${projectsData.map(p => p.title).join(', ')}
 `;
     setContextData(systemPrompt);

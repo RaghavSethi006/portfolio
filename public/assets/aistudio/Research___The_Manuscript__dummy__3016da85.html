@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research — The Manuscript (dummy)</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--bg:#050A18;--card:#0B1428;--bd:#1A2744;--tx:#EEF2F9;--mu:#7A8EAB;--lb:#8BA3C7;--g:#B8960C;--g2:#E6D08A;--pl:#C8D8F0;--serif:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font-family:var(--serif);min-height:100vh;background:linear-gradient(rgba(200,216,240,.024) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(200,216,240,.024) 1px,transparent 1px) 0 0/40px 40px,#050A18}
+button{font-family:inherit}
+.w{max-width:1040px;margin:0 auto;padding:72px 24px 96px;position:relative}
+.w::before{content:"";position:absolute;left:50%;top:300px;width:920px;height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(230,208,138,.10),transparent);pointer-events:none}
+.ey{display:flex;gap:12px;align-items:center;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lb)}
+.ph{border:1px dashed var(--bd);padding:2px 8px;border-radius:99px;color:var(--mu);letter-spacing:.08em;font:9px var(--mono);text-transform:uppercase}
+h2.t{font-weight:400;font-size:2rem;margin:16px 0 0}
+.sub{font-style:italic;font-size:14px;color:var(--mu);margin:8px 0 0}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* rail */
+.rail{position:relative;margin:44px 0 34px;overflow-x:auto;padding-bottom:6px}
+.rin{min-width:680px;position:relative}
+.ln{position:absolute;top:8px;left:8.333%;right:8.333%;height:2px;background:var(--bd)}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 10px rgba(230,208,138,.5);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.sts{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.j{width:18px;height:18px;border-radius:50%;background:var(--bg);border:1.5px solid var(--bd);position:relative;transition:.4s}
+.lit .j{border-color:var(--g);background:radial-gradient(circle at 35% 30%,var(--g2),var(--g) 70%);box-shadow:0 0 12px rgba(184,150,12,.55)}
+.here .j::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--g2);animation:pl 2s ease-out infinite}
+@keyframes pl{from{transform:scale(.7);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.flare .j{animation:fl 1.3s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(230,208,138,.9)}100%{box-shadow:0 0 0 40px rgba(230,208,138,0)}}
+.st b{font:500 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.lit b{color:var(--g)}
+.st em{font-size:11px;color:var(--mu);opacity:.75;margin-top:-6px}
+.bd{display:flex;flex-direction:column;gap:6px;align-items:center;min-height:30px}
+.bead{font:11px var(--mono);color:var(--pl);background:var(--card);border:.5px solid var(--bd);border-radius:99px;padding:5px 12px;cursor:pointer;transition:.25s}
+.bead:hover{border-color:rgba(184,150,12,.5)}
+.bead.on{border-color:var(--g);color:var(--g2);box-shadow:0 0 14px rgba(184,150,12,.25)}
+.bead:focus-visible,.tab:focus-visible,.cb:focus-visible,.sim:focus-visible,textarea:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+/* bench */
+.bench{background:var(--card);border:.5px solid var(--bd);border-radius:14px;overflow:hidden;position:relative}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:.5px solid var(--bd);flex-wrap:wrap}
+.fn{font:11px var(--mono);color:var(--lb);display:flex;align-items:center;gap:10px}
+.led{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;transition:.2s}
+.led.b{background:var(--g2);box-shadow:0 0 8px var(--g2)}
+.ctl{display:flex;gap:8px;align-items:center}
+.tab,.cb{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);background:none;border:.5px solid var(--bd);border-radius:6px;padding:5px 10px;cursor:pointer}
+.tab.on{color:var(--g2);border-color:var(--g)}
+.cb{color:var(--g2);border-color:rgba(184,150,12,.5)}.cb:hover{background:rgba(184,150,12,.1)}
+.bb{display:grid;grid-template-columns:1fr 1.15fr;height:540px}
+.ed{position:relative;border-right:.5px solid var(--bd);background:#070d1c}
+.ed pre,.ed textarea{position:absolute;inset:0;margin:0;padding:14px;font:12px/1.7 var(--mono);white-space:pre;overflow:auto;tab-size:2;border:0;background:none;letter-spacing:0}
+.ed pre{overflow:hidden;color:var(--pl);pointer-events:none}
+.ed textarea{color:transparent;caret-color:var(--g2);resize:none}
+.ed textarea::selection{background:rgba(139,163,199,.3)}
+.k{color:var(--g2);font-style:normal}.m{color:#8fc8ff;font-style:normal}.c{color:#5b6d8a}
+.pp{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1b2644,#0a1226 72%)}
+.sc{position:absolute;inset:0;overflow:auto;padding:22px 24px 40px}
+.sc.go{animation:rv 1.1s ease-out both}
+@keyframes rv{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--g2);box-shadow:0 0 14px 3px rgba(230,208,138,.7);opacity:0;pointer-events:none;z-index:3}
+.scan.go{animation:sn 1.1s ease-out both}
+@keyframes sn{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+.lg{position:absolute;inset:0;background:#070d1c;font:11px/1.8 var(--mono);color:#8fc8ff;padding:18px;z-index:4;display:none;white-space:pre-wrap}
+.lg.on{display:block}
+.sheet{position:relative;background:#0E1A34;color:var(--pl);font-family:var(--serif);font-size:14px;line-height:1.6;max-width:560px;min-height:100%;margin:0 auto;padding:46px 36px 40px;border:.5px solid var(--bd);border-radius:10px}
+.sheet h1{font-size:21px;line-height:1.3;text-align:center;font-weight:400;color:var(--tx);margin:0 0 8px}
+.au{text-align:center;color:var(--mu);font-size:13px;margin-bottom:18px}
+.abs{margin:0 26px 12px;font-size:12.5px}.abs p{margin:4px 0 0}
+.sheet h2{font-size:14.5px;margin:18px 0 6px;font-weight:600}
+.sheet h3{font-size:13.5px;margin:14px 0 5px;font-style:italic;font-weight:400}
+.sheet p{margin:0 0 8px}
+.sheet ul,.sheet ol{margin:4px 0 10px;padding-left:22px}
+.eq{display:flex;justify-content:space-between;align-items:center;margin:10px 4px;font-size:12px}
+.eq math{margin:0 auto}
+.sheet math{font-size:1.08em}
+.tw{margin:12px 0;font-size:12px}
+.cap{text-align:center;margin-bottom:5px;color:var(--mu)}
+.sheet table{border-collapse:collapse;margin:0 auto;border-top:1px solid var(--lb);border-bottom:1px solid var(--lb)}
+.sheet th{border-bottom:1px solid var(--bd);text-align:left;font-weight:500;color:var(--tx)}
+.sheet th,.sheet td{padding:3px 9px}
+.ref{font-size:12px;margin:3px 0;padding-left:22px;text-indent:-22px}
+.stp{position:absolute;top:16px;right:18px;border:.5px solid currentColor;border-radius:99px;padding:4px 10px;font:500 9px/1.4 var(--mono);letter-spacing:.12em;white-space:nowrap}
+.s0,.s1,.s2{color:var(--mu)}.s3,.s4{color:var(--lb)}.s5{color:var(--g2)}
+.go .stp,.stp.pop{animation:fin .4s ease-out .7s both}
+.stp.pop{animation-delay:0s}
+
+.pdf{display:none;height:540px;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mu);font:12px/1.7 var(--mono);text-align:center;padding:24px}
+.pdfm .bb{display:none}.pdfm .pdf{display:flex}
+.mk{width:210px;height:270px;background:repeating-linear-gradient(#0E1A34 0 11px,#1A2744 11px 12px);border:.5px solid var(--bd);border-radius:10px}
+.view{display:none}.view.on{display:block;animation:vin .5s ease-out both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+/* shelf */
+.shelf{display:grid;grid-template-columns:1fr minmax(300px,400px);gap:44px;align-items:end;margin-top:40px}
+.books{display:flex;gap:12px;align-items:flex-end;padding:0 18px;min-height:340px}
+.spine{position:relative;flex:none;width:84px;border:.5px solid var(--bd);border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#0E1A34,#0B1428 60%,#101d3a);color:var(--tx);cursor:pointer;padding:16px 0 40px;display:flex;flex-direction:column;align-items:center;gap:18px;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*110ms)}
+@keyframes rise{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}
+.spine::before,.spine::after{content:"";position:absolute;left:9px;right:9px;height:5px;border-top:1px solid rgba(230,208,138,.55);border-bottom:1px solid rgba(230,208,138,.55)}
+.spine::before{top:38px}.spine::after{bottom:20px}
+.spine:hover,.spine:focus-visible,.spine.on{transform:translateY(-16px) rotate(-1.2deg);box-shadow:0 0 28px rgba(184,150,12,.22);border-color:rgba(184,150,12,.55)}
+.pips{display:flex;gap:4px}.pips i{width:7px;height:7px;border-radius:50%;border:1px solid var(--bd)}
+.pips i.l{background:var(--g);border-color:var(--g);box-shadow:0 0 6px rgba(184,150,12,.6)}
+.ttl{writing-mode:vertical-rl;font:19px var(--serif);letter-spacing:.02em;margin-top:16px}
+.spine.pub{background:linear-gradient(90deg,#B8960C,#E6D08A 45%,#B8960C);color:#0B1428;border-color:var(--g2)}
+.spine.pub::before,.spine.pub::after{border-color:rgba(11,20,40,.5)}
+.spine.pub .pips i{background:#0B1428;border-color:#0B1428;box-shadow:none}
+.slot{flex:none;width:84px;height:170px;border:1px dashed var(--bd);border-bottom:0;border-radius:5px 5px 0 0;display:flex;align-items:center;justify-content:center;color:var(--mu);font-style:italic;font-size:13px}
+.slot span{writing-mode:vertical-rl}
+.plank{height:12px;background:linear-gradient(#1a2744,#0E1A34);border-top:1px solid rgba(184,150,12,.5);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.cnt{font:11px var(--mono);color:var(--mu);margin-top:16px;padding-left:18px}
+.stand{position:relative;background:var(--card);color:var(--pl);border:.5px solid var(--bd);border-radius:12px;font-family:var(--serif);padding:52px 28px 26px;min-height:340px;display:flex}
+.sw{display:flex;flex-direction:column;flex:1;animation:fin .3s ease-out both}
+
+.stat{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.stand h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:400;color:var(--tx)}
+.stand .au{text-align:left;margin-bottom:10px}
+.stand p{font-size:13px;line-height:1.55;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.open{margin-top:auto;align-self:flex-start;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#0B1428;color:var(--g2);border:1px solid var(--g);border-radius:6px;padding:9px 14px;cursor:pointer}
+.open:hover{background:#13224a}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-top:36px}
+.bk{font:11px var(--mono);letter-spacing:.06em;color:var(--lb);background:none;border:.5px solid var(--bd);border-radius:6px;padding:6px 12px;cursor:pointer}
+.bk:hover{border-color:var(--g);color:var(--g2)}
+.nv{display:flex;gap:10px;align-items:center;font:11px var(--mono);color:var(--mu)}
+.dt{font-weight:400;font-size:1.6rem;line-height:1.3;margin:22px 0 0;max-width:760px}
+.bk:focus-visible,.spine:focus-visible,.open:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+@media(max-width:820px){.shelf{grid-template-columns:1fr;gap:28px}.books{overflow-x:auto}}
+/* cite + log */
+.cr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.chip{font:11px var(--mono);padding:6px 12px;border-radius:99px;border:1px dashed var(--bd);color:var(--mu);text-decoration:none;background:none;cursor:default}
+a.chip,button.chip{border:.5px solid var(--g);color:var(--g2);background:rgba(184,150,12,.08);cursor:pointer}
+a.chip:hover,button.chip:hover{background:rgba(184,150,12,.18)}
+.sim{margin-left:auto;font:10px var(--mono);color:var(--mu);background:none;border:0;cursor:pointer;text-decoration:underline dotted;padding:6px 2px}
+.log{margin-top:24px;border-top:.5px solid var(--bd);padding-top:14px}
+.log h4{font:500 9px var(--mono);letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin:0 0 8px}
+.lr{display:flex;gap:16px;font:12px/1.9 var(--mono);color:var(--lb)}.lr time{color:var(--mu);min-width:50px}
+@media(max-width:820px){.bb{grid-template-columns:1fr;height:auto}.ed{height:280px;border-right:0;border-bottom:.5px solid var(--bd)}.pp{height:480px}.sim{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="rv">
+    <div class="ey"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B8960C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Research &amp; Publications<span class="ph">dummy content</span></div>
+    <h2 class="t">Papers in progress.</h2>
+    <p class="sub">Written in LaTeX. Compiled in public.</p>
+  </div>
+
+  <div class="view" id="shelfV">
+    <div class="shelf">
+      <div><div class="books" id="books"></div><div class="plank"></div><div class="cnt" id="cnt"></div></div>
+      <div class="stand" id="stand"></div>
+    </div>
+  </div>
+
+  <div class="view" id="paperV">
+  <div class="dh"><button class="bk" id="back">← All manuscripts</button><div class="nv"><button class="bk" id="prevb" aria-label="Previous manuscript">‹</button><span id="pos"></span><button class="bk" id="nextb" aria-label="Next manuscript">›</button></div></div>
+  <h3 class="dt" id="dt"></h3>
+  <div class="rail"><div class="rin"><div class="ln"><div class="fill" id="fill"></div></div><div class="sts" id="sts"></div></div></div>
+
+  <div class="bench" id="bench">
+    <div class="bh">
+      <div class="fn" id="fn"></div>
+      <div class="ctl"><button class="tab on" data-t="live">Live</button><button class="tab" data-t="pdf">PDF</button><button class="cb" id="cb">Compile ⌘↵</button></div>
+    </div>
+    <div class="bb">
+      <div class="ed"><pre id="pr" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" wrap="off" aria-label="LaTeX source, editable"></textarea></div>
+      <div class="pp"><div class="sc" id="sc"></div><div class="scan" id="scan"></div><div class="lg" id="lg"></div></div>
+    </div>
+    <div class="pdf"><div class="mk"></div><div id="pdfn"></div><div>Your compiled PDF opens here once it’s in /papers.</div></div>
+  </div>
+
+  <div class="cr" id="cr"></div>
+  <div class="log"><h4>Lab notebook</h4><div id="log"></div></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ST=['Hypothesis','Experiments','Draft','Preprint','In review','Published'];
+const SN=['IN PROGRESS','IN PROGRESS','DRAFT','PREPRINT · NOT PEER REVIEWED','UNDER PEER REVIEW','PUBLISHED'];
+const P=[
+{short:'StockBench',file:'stockbench',pg:6,s:2,ph:1,links:{},log:[['Nov 24','Fixed the 5, 10 and 20-year window splits'],['Nov 21','Supervised baselines running in Colab'],['Nov 17','Outlined related work']],src:String.raw`\documentclass{article}
+\title{Benchmarking Machine Learning Paradigms for Stock Market Prediction}
+\author{Raghav Sethi \\ University of Alberta}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We benchmark supervised, deep, reinforcement and unsupervised learning on equity data across 5-, 10- and 20-year windows, compare them on several metrics, and close by proposing a hybrid algorithm. \textit{(Placeholder text: replace with your abstract.)}
+\end{abstract}
+
+\section{Introduction}
+Papers on stock prediction rarely compare paradigms under one protocol~\cite{fischer2018}. We fix the data, splits and costs, and vary only the learner.
+
+\section{Method}
+Each model maps a window of past features to a next-day return:
+\begin{equation}
+\hat{y}_{t+1} = f_\theta\!\left(x_{t-w+1:t}\right)
+\end{equation}
+Risk-adjusted performance is scored with the Sharpe ratio, $S = \mathbb{E}[r_t - r_f]\,/\,\sigma(r_t - r_f)$.
+
+\subsection{Experimental grid}
+\begin{table}
+\caption{Study design (results pending).}
+\begin{tabular}{lll}
+\toprule
+Paradigm & Example models & Windows \\
+\midrule
+Supervised & Random forest, XGBoost & 5y, 10y, 20y \\
+Deep & LSTM, Transformer & 5y, 10y, 20y \\
+Reinforcement & DQN, PPO & 5y, 10y, 20y \\
+Unsupervised & k-means regimes, PCA & 5y, 10y, 20y \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Planned contributions}
+\begin{itemize}
+\item A unified benchmark across four paradigms.
+\item Multi-metric comparison: return, Sharpe, drawdown, accuracy.
+\item A \textbf{hybrid algorithm} built from the strongest components.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{fischer2018} Fischer \& Krauss. Deep learning with long short-term memory networks for financial market predictions. EJOR, 2018.
+\end{thebibliography}
+\end{document}`},
+{short:'Agent memory',file:'agent-memory',pg:4,s:1,ph:1,links:{},log:[['Nov 22','Sketched the memory decay experiment'],['Nov 19','Collected candidate long-horizon tasks']],src:String.raw`\documentclass{article}
+\title{Memory-Augmented Retrieval for Long-Horizon Agents}
+\author{Raghav Sethi}
+\begin{document}
+\maketitle
+\begin{abstract}
+\textit{(Placeholder.)} We study how an agent should decide which memories to retrieve as a task grows longer.
+\end{abstract}
+\section{Hypothesis}
+Recency should matter, but not alone. We score a memory $m$ against a query $q$ as
+\begin{equation}
+\mathrm{score}(q,m) = \cos\big(\phi(q),\phi(m)\big)\, e^{-\lambda \Delta t}
+\end{equation}
+\section{Research questions}
+\begin{enumerate}
+\item How fast should relevance decay?
+\item Does decay help or hurt on very long tasks?
+\end{enumerate}
+\end{document}`},
+{short:'Enterprise RAG',file:'enterprise-rag',pg:8,s:3,ph:1,links:{arxiv:'#',pdf:'#'},log:[['Nov 23','Camera-ready figures exported'],['Nov 15','Posted v1 to arXiv']],src:String.raw`\documentclass{article}
+\title{Structured Retrieval for Enterprise RAG Pipelines}
+\author{Raghav Sethi}
+\begin{document}
+\maketitle
+\begin{abstract}
+\textit{(Placeholder.)} We show that structure-aware chunking improves retrieval quality on enterprise documents.
+\end{abstract}
+\section{Evaluation}
+We report mean reciprocal rank over a query set $Q$:
+\begin{equation}
+\mathrm{MRR} = \frac{1}{|Q|}\sum_{i=1}^{|Q|}\frac{1}{\mathrm{rank}_i}
+\end{equation}
+Higher is better; a perfect system scores $1$.
+\end{document}`}
+];
+P.forEach(p=>{p.s0=p.s;p.l0={...p.links}});
+let cur=0,tmr,busy=0,view=-2,pk=0;
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const K=(t,d)=>{try{return katex.renderToString(t,{output:'mathml',displayMode:d,throwOnError:false})}catch(e){return esc(t)}};
+function inl(t,cites){
+  const M=[];
+  t=t.replace(/\$([^$]+)\$/g,(_,m)=>{M.push(K(m,false));return '\uE000'+(M.length-1)+'\uE001'});
+  t=esc(t).replace(/\\textbf\{([^}]*)\}/g,'<b>$1</b>').replace(/\\(?:textit|emph)\{([^}]*)\}/g,'<i>$1</i>').replace(/\\texttt\{([^}]*)\}/g,'<code>$1</code>')
+   .replace(/\\cite\{([^}]*)\}/g,(_,k)=>'['+k.split(',').map(x=>{x=x.trim();let i=cites.indexOf(x);if(i<0)i=cites.push(x)-1;return i+1}).join(', ')+']')
+   .replace(/\\%/g,'%').replace(/\\&amp;/g,'&amp;').replace(/~/g,'\u00a0').replace(/---/g,'—').replace(/--/g,'–').replace(/\\\\/g,'<br>');
+  return t.replace(/\uE000(\d+)\uE001/g,(_,i)=>M[i]);
+}
+function tex(src){
+  src=src.replace(/(^|[^\\])%.*$/gm,'$1');
+  const g=c=>{const m=src.match(new RegExp('\\\\'+c+'\\{([^}]*)\\}'));return m?m[1]:''};
+  let b=src.split('\\begin{document}')[1]||src;b=b.split('\\end{document}')[0];
+  b=b.replace(/\\(?:documentclass|usepackage)(?:\[[^\]]*\])?\{[^}]*\}/g,'').replace(/\\(?:title|author|date)\{[^}]*\}/g,'').replace(/\\label\{[^}]*\}/g,'');
+  const cites=[],bibs={};let out='',n=[0,0],en=0,tn=0,last=0,m;
+  const re=/\\begin\{(abstract|itemize|enumerate|equation\*?|align\*?|table|tabular|thebibliography)\}(?:\{[^}]*\})?([\s\S]*?)\\end\{\1\}|\\((?:sub){0,2})section\*?\{([^}]*)\}|\\maketitle|\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]/g;
+  const para=t=>t.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).forEach(p=>out+='<p>'+inl(p,cites)+'</p>');
+  const tb=t=>'<table>'+t.replace(/\\(?:hline|toprule|midrule|bottomrule)/g,'').split('\\\\').map(x=>x.trim()).filter(Boolean).map(r=>r.split('&').map(c=>inl(c.trim(),cites))).map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>';
+  while(m=re.exec(b)){
+    para(b.slice(last,m.index));last=re.lastIndex;
+    const [all,env,body,sub,sec,d1,d2]=m;
+    if(all==='\\maketitle')out+=`<h1>${inl(g('title'),cites)}</h1><div class="au">${inl(g('author'),cites)}</div>`;
+    else if(env==='abstract')out+=`<div class="abs"><b>Abstract</b><p>${inl(body.trim(),cites)}</p></div>`;
+    else if(env==='itemize'||env==='enumerate'){const t=env=='itemize'?'ul':'ol';out+=`<${t}>`+body.split('\\item').slice(1).map(x=>`<li>${inl(x.trim(),cites)}</li>`).join('')+`</${t}>`}
+    else if(/^equation/.test(env||''))out+=`<div class="eq">${K(body.trim(),true)}<span>(${++en})</span></div>`;
+    else if(/^align/.test(env||''))out+=`<div class="eq">${K('\\begin{aligned}'+body+'\\end{aligned}',true)}<span>(${++en})</span></div>`;
+    else if(env==='tabular')out+=`<div class="tw">${tb(body)}</div>`;
+    else if(env==='table'){const t=body.match(/\\begin\{tabular\}(?:\{[^}]*\})?([\s\S]*?)\\end\{tabular\}/),c=body.match(/\\caption\{([^}]*)\}/);out+=`<div class="tw">${c?`<div class="cap">Table ${++tn}: ${inl(c[1],cites)}</div>`:''}${t?tb(t[1]):''}</div>`}
+    else if(env==='thebibliography')body.split('\\bibitem').slice(1).forEach(x=>{const q=x.match(/^\{([^}]*)\}([\s\S]*)/);if(q)bibs[q[1]]=q[2].trim()});
+    else if(sub!==undefined){if(sub===''){n[0]++;n[1]=0;out+=`<h2>${n[0]}&ensp;${inl(sec,cites)}</h2>`}else if(sub==='sub'){n[1]++;out+=`<h3>${n[0]}.${n[1]}&ensp;${inl(sec,cites)}</h3>`}else out+=`<h3>${inl(sec,cites)}</h3>`}
+    else out+=`<div class="eq">${K((d1||d2).trim(),true)}</div>`;
+  }
+  para(b.slice(last));
+  if(cites.length)out+='<h2>References</h2>'+cites.map((k,i)=>`<div class="ref">[${i+1}] ${inl(bibs[k]||k,[])}</div>`).join('');
+  return out;
+}
+const hl=s=>esc(s).replace(/(\\[%$])|(%.*$)|(\$\$?[^$]*\$\$?)|(\\[a-zA-Z]+)/gm,(a,e,c,mm,k)=>e?e:c?`<i class="c">${c}</i>`:mm?`<i class="m">${mm}</i>`:`<i class="k">${k}</i>`);
+
+const led=b=>{const l=$('led');if(l)l.classList.toggle('b',!!b)};
+const stamp=p=>`<div class="stp s${p.s}" id="stp">${SN[p.s]}</div>`;
+const ttl=s=>(s.match(/\\title\{([^}]*)\}/)||[,''])[1];
+function draw(){$('sc').innerHTML='<div class="sheet">'+stamp(P[cur])+tex(P[cur].src)+'</div>';$('dt').textContent=ttl(P[cur].src)}
+function anim(){const a=$('sc'),b=$('scan');a.classList.remove('go');b.classList.remove('go');void a.offsetWidth;if(RM)return;a.classList.add('go');b.classList.add('go');setTimeout(()=>{a.classList.remove('go');b.classList.remove('go')},1300)}
+async function compile(){
+  if(busy)return;busy=1;const p=P[cur],lg=$('lg');led(1);
+  if(!RM){
+    const L=['This is pdfTeX, Version 3.141592653 (TeX Live 2026)','entering extended mode','(./'+p.file+'.tex','LaTeX2e <2025-11-01>','(article.cls) (katex.sty)','Output written on '+p.file+'.pdf ('+p.pg+' pages).'];
+    lg.innerHTML='';lg.classList.add('on');
+    for(const l of L){lg.innerHTML+=(/^Output/.test(l)?`<span style="color:#E6D08A">${l}</span>`:l)+'\n';await sleep(110)}
+    await sleep(160);lg.classList.remove('on');
+  }
+  draw();anim();led(0);busy=0;
+}
+function rail(flare){
+  const mx=P[cur].s;
+  $('fill').style.width=(mx/5*100)+'%';
+  $('sts').innerHTML=ST.map((s,i)=>`<div class="st ${i<=mx?'lit':''} ${i==P[cur].s?'here':''} ${flare&&i==5?'flare':''}"><i class="j"></i><b>${s}</b>${i==5&&mx<5?'<em>arXiv · venue · journal</em>':''}</div>`).join('');
+}
+function cite(){
+  const p=P[cur],L=p.links,D=[['arxiv','arXiv'],['venue','Venue / DOI'],['pdf','PDF'],['code','Code']];
+  $('cr').innerHTML=D.map(([k,n])=>L[k]?`<a class="chip" href="${L[k]}" target="_blank" rel="noopener">${n} ↗</a>`:`<span class="chip">${n} · pending</span>`).join('')+`<button class="chip" id="bib">BibTeX</button><button class="sim" id="sim">${p.s==5?'↺ reset demo':'▸ demo: simulate acceptance'}</button>`;
+  $('bib').onclick=copyBib;$('sim').onclick=sim;
+}
+async function copyBib(){
+  const p=P[cur],t=`@misc{${p.file.replace(/-/g,'')}2026,\n  title={${p.src.match(/\\title\{([^}]*)\}/)?.[1]||p.short}},\n  author={Sethi, Raghav},\n  year={2026},\n  note={${p.s>=5?'Published':'Preprint'}}\n}`,b=$('bib');
+  try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove()}
+  b.textContent='BibTeX copied';setTimeout(()=>{b.textContent='BibTeX'},1600);
+}
+function sim(){
+  const p=P[cur],done=p.s==5;
+  if(done){p.s=p.s0;p.links={...p.l0}}else{p.s=5;p.links={arxiv:'#',venue:'#',pdf:'#',code:p.links.code||''}}
+  rail(!done);cite();draw();const s=$('stp');if(s&&!RM){s.classList.add('pop')}
+}
+function select(k){
+  cur=k;const p=P[k];$('ta').value=p.src;$('pr').innerHTML=hl(p.src)+'\n';
+  $('fn').innerHTML=`<i class="led" id="led"></i>${p.file}.tex${p.ph?'<span class="ph">placeholder</span>':''}`;
+  $('pdfn').textContent='/papers/'+p.file+'.pdf';
+  $('log').innerHTML=p.log.map(([d,t])=>`<div class="lr"><time>${d}</time><span>${t}</span></div>`).join('');
+  rail();cite();draw();$('sc').scrollTop=0;$('pos').textContent=(k+1)+' / '+P.length;
+}
+const au=s=>((s.match(/\\author\{([^}]*)\}/)||[,''])[1]).split('\\\\')[0];
+const abst=s=>{const m=s.match(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/);return m?inl(m[1].trim(),[]):''};
+function stand(k){
+  pk=k;const p=P[k],s=p.src;
+  $('stand').innerHTML=`<div class="sw"><div class="stp s${p.s}">${SN[p.s]}</div><div class="stat">${ST[p.s]} · ${p.pg} pages</div><h3>${inl(ttl(s),[])}</h3><div class="au">${inl(au(s),[])}</div><p>${abst(s)}</p><button class="open" id="open">Open manuscript</button></div>`;
+  $('open').onclick=()=>go(k);
+  document.querySelectorAll('.spine').forEach((b,i)=>b.classList.toggle('on',i==k));
+}
+function shelf(){
+  const L=n=>P.filter(p=>p.s==n).length,a=P.filter(p=>p.s<3).length;
+  $('books').innerHTML=P.map((p,i)=>`<button class="spine${p.s==5?' pub':''}" style="--i:${i};height:${150+p.pg*16}px" data-k="${i}" aria-label="${p.short}: ${ST[p.s]}"><span class="pips">${ST.map((_,j)=>`<i class="${j<=p.s?'l':''}"></i>`).join('')}</span><em class="ttl">${p.short}</em></button>`).join('')+'<div class="slot"><span>next manuscript</span></div>';
+  $('cnt').textContent=[P.length+' manuscripts',a&&a+' in progress',L(3)&&L(3)+' preprint',L(4)&&L(4)+' in review',L(5)+' published'].filter(Boolean).join(' · ');
+}
+function show(k){
+  if(k===view)return;
+  view=k;
+  $('shelfV').classList.toggle('on',k<0);$('paperV').classList.toggle('on',k>=0);
+  if(k<0){shelf();stand(cur)}else{select(k);compile()}
+  scrollTo({top:0,behavior:RM?'auto':'smooth'});
+}
+function go(k){show(k);const h=k<0?'':P[k].file;try{if(location.hash.slice(1)!==h)location.hash=h}catch(e){}}
+addEventListener('hashchange',()=>show(P.findIndex(p=>p.file===location.hash.slice(1))));
+const bs=$('books');
+bs.onmouseover=bs.onfocusin=e=>{const b=e.target.closest('.spine');if(b&&+b.dataset.k!==pk)stand(+b.dataset.k)};
+bs.onclick=e=>{const b=e.target.closest('.spine');if(b)go(+b.dataset.k)};
+$('back').onclick=()=>go(-1);
+$('prevb').onclick=()=>go((cur+P.length-1)%P.length);
+$('nextb').onclick=()=>go((cur+1)%P.length);
+$('cb').onclick=compile;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('bench').classList.toggle('pdfm',t.dataset.t=='pdf')});
+const ta=$('ta');
+ta.oninput=()=>{P[cur].src=ta.value;$('pr').innerHTML=hl(ta.value)+'\n';led(1);clearTimeout(tmr);tmr=setTimeout(()=>{draw();led(0)},300)};
+ta.onscroll=()=>{$('pr').scrollTop=ta.scrollTop;$('pr').scrollLeft=ta.scrollLeft};
+ta.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();compile()}};
+
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+show(P.findIndex(p=>p.file===location.hash.slice(1)));
+</script>
+</body>
+</html>
